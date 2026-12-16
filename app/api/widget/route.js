@@ -21,7 +21,7 @@ function nextNights(today, n) {
 
 export async function GET() {
   const today = madridToday();
-  const dates = nextNights(today, 6);
+  const dates = nextNights(today, 10);
   const [s, n] = await Promise.all([
     db().from("signups").select("date,parent,cars,created_at").in("date", dates),
     db().from("nights").select("date,off").in("date", dates),
